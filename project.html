@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Notes Manager Layout</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      /* Style for the Notes Input Form (50% width, horizontally centered) */
+      .horizontal-center-container {
+        width: 50vw;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Custom styling for compact layout - Hiding labels */
+      .single-line-form .form-label {
+        display: none;
+      }
+
+      /* Style for Notes List Containers (90% width, 5% margins) */
+      .notes-list-container {
+        width: 90vw;
+        margin-left: 5vw;
+        margin-right: 5vw;
+        padding: 15px;
+        margin-top: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      /* Basic list styling for Bootstrap */
+      .notes-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .notes-list li {
+        padding: 8px 0;
+        border-bottom: 1px dotted #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="horizontal-center-container pt-2 px-3 pb-3 border rounded shadow-sm bg-info text-dark"
+    >
+      <form class="single-line-form">
+        <h6 class="text-center mt-0 mb-2">Notes Manager - Add Note</h6>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label for="noteTitle" class="form-label">Title</label>
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              id="noteTitle"
+              placeholder="Enter title"
+            />
+          </div>
+
+          <div class="col-6">
+            <label for="noteDate" class="form-label">Date</label>
+            <input
+              type="date"
+              class="form-control form-control-sm"
+              id="noteDate"
+              placeholder="Enter date"
+            />
+          </div>
+        </div>
+
+        <div class="row g-2 align-items-end">
+          <div class="col-9">
+            <label for="noteContent" class="form-label">Notes</label>
+            <textarea
+              class="form-control form-control-sm"
+              id="noteContent"
+              rows="1"
+              placeholder="Enter notes"
+            ></textarea>
+          </div>
+
+          <div class="col-3 d-grid">
+            <button type="submit" class="btn btn-primary btn-sm" id="addBtn">
+              Add Note
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div id="added-notes" class="notes-list-container bg-light">
+      <h6 class="text-center">Added Notes</h6>
+      <ul id="notes-added" class="notes-list"></ul>
+    </div>
+
+    <div id="completed-notes" class="notes-list-container bg-light">
+      <h6 class="text-center">Completed Notes</h6>
+      <ul id="notes-completed" class="notes-list"></ul>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="project.js"></script>
+  </body>
+</html>
